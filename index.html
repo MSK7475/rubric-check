@@ -3,16 +3,67 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>루브릭 체크 — 수행평가·시험 D-day & 공부시간 트래커</title>
-<meta name="description" content="수행평가·시험 마감일을 D-day로 관리하고, 과목별 목표 공부시간을 채워가는 무료 공부 관리 도구. 설치 없이 브라우저에서 바로 쓰고, 기록은 내 기기에만 저장됩니다.">
+<title>루브릭 체크 — 수행평가 루브릭 체크리스트·점수 예측 (무료)</title>
+<meta name="description" content="국어 보고서·영어 발표·영어 에세이·수학 탐구·과학 실험 루브릭을 1클릭으로 불러와 체크리스트로 점검하고 예상 점수를 계산하세요. 인쇄·PDF 저장 지원, 가입 없이 무료, 기록은 내 기기에만 저장됩니다.">
+<meta name="keywords" content="수행평가,루브릭,체크리스트,점수예측,고등학교 수행평가,생활기록부,보고서 쓰기,발표 준비">
+<meta name="author" content="루브릭 체크">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#4f46e5">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://msk7475.github.io/rubric-check/">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="루브릭 체크">
-<meta property="og:title" content="루브릭 체크 — 수행평가·시험 D-day & 공부시간 트래커">
-<meta property="og:description" content="마감일과 공부시간을 한 화면에서. 가입 없이, 광고 없이, 내 기기에만 저장.">
+<meta name="application-name" content="루브릭 체크">
+<meta name="format-detection" content="telephone=no">
+
+<!-- Open Graph / 공유 카드 -->
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%234f46e5'/%3E%3Cpath d='M27 52l15 15 31-33' stroke='white' stroke-width='11' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="루브릭 체크">
+<meta property="og:url" content="https://msk7475.github.io/rubric-check/">
+<meta property="og:title" content="루브릭 체크 — 수행평가 루브릭 체크리스트 & 점수 예측">
+<meta property="og:description" content="국어 보고서·영어 발표·수학 탐구·과학 실험 루브릭을 1클릭으로. 체크리스트로 점검하고 예상 점수를 확인한 뒤 인쇄·PDF로 뽑으세요. 가입·광고 없음.">
+<meta property="og:image" content="https://msk7475.github.io/rubric-check/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="루브릭 체크 — 수행평가 루브릭 체크리스트와 예상 점수 화면">
+
+<!-- X(트위터) 카드 -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="루브릭 체크 — 수행평가 루브릭 체크리스트 & 점수 예측">
+<meta name="twitter:description" content="과목별 루브릭 1클릭 불러오기 · 체크리스트 · 예상 점수 · 인쇄/PDF. 무료, 가입 없음.">
+<meta name="twitter:image" content="https://msk7475.github.io/rubric-check/og-image.png">
+
+<!-- 아이콘 / 앱 매니페스트 -->
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="manifest.webmanifest">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "루브릭 체크",
+  "url": "https://msk7475.github.io/rubric-check/",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Web (iOS·Android·PC)",
+  "inLanguage": "ko",
+  "description": "과목별 수행평가 루브릭 프리셋으로 체크리스트를 점검하고 예상 점수를 계산해 인쇄·PDF로 저장하는 무료 웹 도구.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "featureList": [
+    "국어 보고서·영어 발표·영어 에세이·수학 탐구·과학 실험 루브릭 프리셋",
+    "평가 기준별 수준 선택과 예상 점수 계산",
+    "제출 전 체크리스트",
+    "인쇄 및 PDF 저장",
+    "수행평가 D-day와 공부시간 기록"
+  ]
+}
+</script>
+
 <style>
   :root{
     --bg:#f5f6fa; --card:#ffffff; --ink:#171923; --muted:#6b7280; --line:#e5e7ef;
@@ -36,14 +87,27 @@
     -webkit-text-size-adjust:100%; -webkit-tap-highlight-color:transparent;
     line-height:1.5; padding-bottom:calc(28px + env(safe-area-inset-bottom));
   }
-  .wrap{max-width:720px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 16px 0}
-  header.top{display:block;margin-bottom:16px}
+  body.sheet-open{overflow:hidden}
+  body.sheet-open .toast{bottom:calc(82px + env(safe-area-inset-bottom))}
+  .wrap{max-width:720px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 16px 0}
+  header.top{display:block;margin-bottom:12px}
   .brand{display:flex;align-items:center;gap:10px}
   .logo{width:34px;height:34px;border-radius:10px;background:var(--accent);display:grid;place-items:center;flex:none}
   .logo svg{width:20px;height:20px}
   h1{font-size:19px;margin:0;letter-spacing:-.02em}
   .sub{font-size:12px;color:var(--muted);margin:1px 0 0}
   .date{font-size:11.5px;color:var(--muted);text-align:right;margin-bottom:6px;letter-spacing:-.01em}
+
+  /* tabs */
+  .tabs{position:sticky;top:0;z-index:12;display:grid;grid-template-columns:1fr 1fr;gap:4px;
+    background:var(--bg);padding:6px 0 8px;margin:0 0 12px}
+  .tabs::before{content:"";position:absolute;inset:-16px -16px 0;background:var(--bg);z-index:-1;
+    box-shadow:0 1px 0 var(--line)}
+  .tab{min-height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--muted);
+    font-size:14px;font-weight:600;padding:8px 10px;display:flex;align-items:center;justify-content:center;gap:6px}
+  .tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:700}
+  .tab .cnt{font-size:11px;font-weight:700;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:1px 6px}
+  .tab[aria-selected="true"] .cnt{background:var(--bg);color:var(--ink)}
 
   /* stats */
   .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
@@ -67,7 +131,7 @@
   button.ghost{background:transparent}
   button.sm{min-height:36px;padding:7px 11px;font-size:13px;border-radius:10px}
   button.icon{min-height:36px;width:36px;padding:0;display:grid;place-items:center;border-radius:10px;color:var(--muted)}
-  button:focus-visible, input:focus-visible, select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
   /* toolbar */
   .toolbar{display:flex;gap:8px;align-items:center;margin-bottom:10px}
@@ -83,8 +147,9 @@
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
   .field label{font-size:12px;font-weight:600;color:var(--muted)}
-  input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:11px 12px;min-height:46px;width:100%}
+  input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:11px 12px;min-height:46px;width:100%}
   input[type="date"]{min-height:46px}
+  textarea{min-height:88px;resize:vertical;line-height:1.55}
   .form-actions{display:flex;gap:8px;margin-top:2px}
   .form-actions button{flex:1}
 
@@ -112,12 +177,144 @@
   .foot p{flex:1 1 220px;font-size:11.5px;color:var(--muted);margin:0}
   .foot .btns{display:flex;gap:6px}
 
+  /* ---------------- 루브릭 화면 ---------------- */
+  .sec-h{display:flex;align-items:baseline;gap:8px;margin:18px 0 10px}
+  .sec-h h2{font-size:15px;margin:0;letter-spacing:-.02em}
+  .sec-h .hint{font-size:11.5px;color:var(--muted);margin-left:auto}
+  .preset-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .preset{text-align:left;display:flex;flex-direction:column;gap:3px;padding:12px;border-radius:14px;min-height:96px;
+    background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+  .preset .pi{font-size:18px;line-height:1.1}
+  .preset .pn{font-size:13.5px;font-weight:700;letter-spacing:-.02em;word-break:keep-all}
+  .preset .pd{font-size:11px;color:var(--muted);line-height:1.35;word-break:keep-all}
+  .preset .pp{margin-top:auto;font-size:10.5px;font-weight:700;color:var(--accent)}
+  .preset:active{border-color:var(--accent)}
+  ul.rlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+  .rcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow);
+    display:flex;gap:12px;align-items:flex-start}
+  .rcard .rb-main{flex:1;min-width:0;text-align:left;background:none;border:0;padding:0;min-height:0;color:inherit}
+  .rcard h3{font-size:15px;margin:0 0 3px;letter-spacing:-.01em;word-break:keep-all}
+  .rcard .rmeta{font-size:12px;color:var(--muted);margin:0 0 8px}
+  .rb-badge{flex:none;min-width:56px;text-align:center;border-radius:12px;padding:7px 8px;background:var(--accent-soft);color:var(--accent)}
+  .rb-badge b{display:block;font-size:18px;line-height:1.1;font-variant-numeric:tabular-nums}
+  .rb-badge span{font-size:10px;font-weight:700}
+  .rb-badge.na{background:var(--bg);color:var(--muted)}
+  .rb-bar{height:6px;border-radius:999px;background:var(--line);overflow:hidden}
+  .rb-bar > span{display:block;height:100%;background:var(--accent);border-radius:999px}
+  .rb-line{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted);margin-top:6px}
+  .rb-del{border:0;background:none;color:var(--muted);font-size:12px;padding:4px 6px;min-height:0;border-radius:8px}
+
+  /* ---------------- 편집 시트 ---------------- */
+  .sheet{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;justify-content:center}
+  .sheet[hidden]{display:none}
+  .sheet-wrap{width:100%;max-width:720px;display:flex;flex-direction:column;min-height:0;background:var(--bg)}
+  .sheet-head{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;
+    border-bottom:1px solid var(--line);background:var(--card)}
+  .sheet-head .icon{width:40px;min-width:40px;height:40px;min-height:40px}
+  .sheet-head .sheet-t{flex:1;min-width:0}
+  .sheet-title{border:0;background:transparent;padding:2px 0;min-height:28px;font-size:17px;font-weight:700;letter-spacing:-.02em}
+  .sheet-sub{font-size:11.5px;color:var(--muted);margin:1px 0 0}
+  .sheet-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 16px 24px}
+  .sheet-foot{display:flex;align-items:center;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    border-top:1px solid var(--line);background:var(--card)}
+  .sheet-foot .sc{flex:1;min-width:0;display:flex;align-items:baseline;gap:4px}
+  .sheet-foot .sc b{font-size:22px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .sheet-foot .sc span{font-size:12px;color:var(--muted);font-weight:700}
+  .sheet-foot .sc em{font-size:11px;color:var(--muted);font-style:normal;margin-left:4px}
+  .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .block{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow);margin-bottom:12px}
+  .block h3{font-size:13px;margin:0 0 10px;letter-spacing:-.01em;display:flex;align-items:center;gap:6px}
+  .block h3 .hint{font-weight:500;font-size:11px;color:var(--muted);margin-left:auto}
+
+  /* 점수 판 */
+  .scorebox{display:flex;gap:14px;align-items:center;background:linear-gradient(160deg,var(--accent-soft),var(--card) 70%);
+    border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow);margin-bottom:12px}
+  .scorebox .big{font-size:34px;font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+  .scorebox .big small{font-size:12px;font-weight:700;color:var(--muted);margin-left:2px;letter-spacing:0}
+  .scorebox .grade{font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--ok);color:#fff}
+  .scorebox .grade.na{background:var(--line);color:var(--muted)}
+  .scorebox .smeta{flex:1;font-size:11.5px;color:var(--muted);line-height:1.45;word-break:keep-all}
+  .scorebox .smeta b{color:var(--ink);font-weight:700}
+
+  .pchip{display:inline-flex;gap:6px;overflow-x:auto;padding:2px 0 6px;-webkit-overflow-scrolling:touch;scrollbar-width:none;max-width:100%}
+  .pchip::-webkit-scrollbar{display:none}
+
+  .crit{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-bottom:8px}
+  .crit-h{display:flex;align-items:center;gap:6px}
+  .crit-n{flex:none;width:22px;height:22px;border-radius:7px;background:var(--accent-soft);color:var(--accent);
+    font-size:11px;font-weight:800;display:grid;place-items:center}
+  .crit-h input{flex:1;min-width:0;min-height:38px;padding:6px 8px;font-size:14.5px;font-weight:600;background:transparent;border-color:transparent}
+  .crit-h input:hover{border-color:var(--line)}
+  .crit-h .icon{width:34px;min-width:34px;height:34px;min-height:34px}
+  .pts{flex:none;display:flex;align-items:center;gap:2px;font-size:11px;color:var(--muted)}
+  .pts input{width:52px;min-height:34px;padding:4px 6px;text-align:right;font-size:13px;font-variant-numeric:tabular-nums;border-radius:9px}
+  .crit-d{font-size:11px;color:var(--muted);margin:3px 0 0 28px;line-height:1.4;word-break:keep-all}
+  .lv{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:8px}
+  .lvbtn{min-height:38px;padding:5px 2px;font-size:11.5px;font-weight:600;border-radius:9px;color:var(--muted);background:var(--bg)}
+  .lvbtn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:800}
+  .crit-f{display:flex;align-items:center;gap:8px;margin-top:7px;min-height:18px}
+  .crit-f .delta{font-size:11px;font-weight:700;color:var(--ok)}
+  .crit-f .conv{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .crit-f .gap{flex:1}
+
+  .chk{display:flex;align-items:flex-start;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:12px;
+    padding:10px 12px;margin-bottom:6px}
+  .chk input[type="checkbox"]{width:22px;height:22px;min-height:22px;flex:none;margin:1px 0 0;accent-color:var(--accent);padding:0}
+  .chk input[type="text"]{border:0;background:transparent;padding:0;min-height:26px;font-size:14px}
+  .chk.on input[type="text"]{text-decoration:line-through;color:var(--muted)}
+
+  .danger{display:flex;gap:8px;margin-top:4px}
+  .danger button{flex:1;color:var(--overdue);border-color:var(--line)}
+  .note{font-size:11px;color:var(--muted);line-height:1.5;margin:10px 0 0;word-break:keep-all}
+
   .toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(12px);
-    background:var(--ink);color:var(--bg);font-size:13px;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.2s;z-index:20;max-width:88vw;text-align:center}
+    background:var(--ink);color:var(--bg);font-size:13px;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.2s;z-index:60;max-width:88vw;text-align:center}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-  @media (min-width:560px){ h1{font-size:21px} .hero h2{font-size:19px} }
+  @media (min-width:560px){
+    h1{font-size:21px}
+    .hero h2{font-size:19px}
+    .preset-grid{grid-template-columns:repeat(3,1fr)}
+  }
+  @media (min-width:760px){
+    .sheet{align-items:center;background:rgba(12,14,20,.45);padding:24px}
+    .sheet-wrap{min-height:0;height:92vh;border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35);border:1px solid var(--line)}
+  }
   @media (prefers-reduced-motion:reduce){ *{transition:none!important;animation:none!important} }
+
+  /* ---------------- 인쇄 ---------------- */
+  #printArea{display:none}
+  @media print{
+    @page{size:A4;margin:12mm}
+    html,body{background:#fff!important;color:#000!important;padding:0!important}
+    body > *{display:none!important}
+    #printArea{display:block!important;color:#000!important;font-size:11pt}
+    .toast{display:none!important}
+  }
+  #printArea .p-sheet{width:100%;max-width:190mm;margin:0 auto;color:#000;background:#fff;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
+  #printArea .p-head{display:flex;align-items:flex-start;gap:12px;border-bottom:2px solid #111;padding-bottom:10px;margin-bottom:14px}
+  #printArea .p-head h1{font-size:17pt;margin:0 0 3px;letter-spacing:-.02em;color:#000}
+  #printArea .p-head .p-sub{font-size:9.5pt;color:#444;margin:0}
+  #printArea .p-info{display:flex;gap:6mm;font-size:9.5pt;color:#333;margin:5px 0 0}
+  #printArea .p-info i{display:inline-block;width:28mm;border-bottom:0.6pt solid #888;margin-left:1.5mm}
+  #printArea .p-score{flex:none;text-align:center;border:1.5px solid #111;border-radius:8px;padding:6px 12px;min-width:26mm}
+  #printArea .p-score b{display:block;font-size:22pt;line-height:1.05;font-variant-numeric:tabular-nums;color:#000}
+  #printArea .p-score span{font-size:8pt;color:#555}
+  #printArea .p-score em{display:block;font-size:9pt;font-weight:700;font-style:normal;margin-top:2px;color:#000}
+  #printArea table{width:100%;border-collapse:collapse;font-size:10pt;margin-bottom:14px}
+  #printArea th,#printArea td{border:0.6pt solid #999;padding:5px 6px;text-align:left;vertical-align:top;color:#000}
+  #printArea th{background:#eee;font-size:9.5pt;font-weight:700}
+  #printArea td.num,#printArea th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  #printArea tr{break-inside:avoid;page-break-inside:avoid}
+  #printArea .p-desc{display:block;font-size:8pt;color:#555;margin-top:1px}
+  #printArea h2{font-size:11pt;margin:14px 0 6px;padding-bottom:3px;border-bottom:1px solid #bbb;color:#000}
+  #printArea ul.p-checks{list-style:none;margin:0;padding:0;columns:2;column-gap:14px;font-size:9.5pt}
+  #printArea ul.p-checks li{break-inside:avoid;margin:0 0 3px}
+  #printArea ul.p-checks .box{display:inline-block;width:4.6mm;font-family:monospace;font-weight:700;color:#000}
+  #printArea ul.p-checks li.on{color:#555}
+  #printArea .p-memo{font-size:9.5pt;white-space:pre-wrap;border:0.6pt solid #bbb;border-radius:4px;padding:6px 8px;min-height:14mm;color:#000}
+  #printArea .p-foot{margin-top:12px;padding-top:6px;border-top:0.6pt solid #ccc;font-size:8pt;color:#666;display:flex;justify-content:space-between}
 </style>
 </head>
 <body>
@@ -128,83 +325,119 @@
       <span class="logo" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none"><path d="M27 52l15 15 31-33" stroke="white" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       <div>
         <h1>루브릭 체크</h1>
-        <p class="sub">수행평가·시험 D-day &amp; 공부시간 트래커</p>
+        <p class="sub">수행평가 루브릭 점검 · 예상 점수 · D-day</p>
       </div>
     </div>
   </header>
 
-  <section class="stats" aria-label="공부 기록 요약">
-    <div class="stat"><div class="k">오늘 공부</div><div class="v" id="statToday">0<small>분</small></div></div>
-    <div class="stat"><div class="k">최근 7일</div><div class="v" id="statWeek">0<small>시간</small></div></div>
-    <div class="stat"><div class="k">목표 달성</div><div class="v" id="statGoal">0<small>개</small></div></div>
-  </section>
+  <nav class="tabs" role="tablist" aria-label="화면 선택">
+    <button class="tab" type="button" role="tab" id="tabSchedule" data-view="schedule" aria-selected="true" aria-controls="viewSchedule">
+      📅 일정·공부<span class="cnt" id="tabTaskCnt" hidden>0</span>
+    </button>
+    <button class="tab" type="button" role="tab" id="tabRubric" data-view="rubric" aria-selected="false" aria-controls="viewRubric">
+      ✅ 루브릭<span class="cnt" id="tabRubricCnt" hidden>0</span>
+    </button>
+  </nav>
 
-  <section class="hero" id="hero" aria-live="polite">
-    <div class="eyebrow">가장 급한 일정</div>
-    <h2 id="heroTitle">아직 등록한 일정이 없어요</h2>
-    <p class="meta" id="heroMeta">수행평가 하나만 넣어도 이 화면이 D-day 판으로 바뀝니다.</p>
-    <div class="row">
-      <button class="primary" id="heroTimer" type="button" hidden>공부 시작</button>
-      <button class="ghost" id="heroAdd" type="button">＋ 일정 추가</button>
-    </div>
-  </section>
+  <!-- ================= 일정 화면 ================= -->
+  <div id="viewSchedule" role="tabpanel" aria-labelledby="tabSchedule">
+    <section class="stats" aria-label="공부 기록 요약">
+      <div class="stat"><div class="k">오늘 공부</div><div class="v" id="statToday">0<small>분</small></div></div>
+      <div class="stat"><div class="k">최근 7일</div><div class="v" id="statWeek">0<small>시간</small></div></div>
+      <div class="stat"><div class="k">목표 달성</div><div class="v" id="statGoal">0<small>개</small></div></div>
+    </section>
 
-  <form class="add" id="addForm" hidden>
-    <div class="grid2">
-      <div class="field">
-        <label for="fSubject">과목</label>
-        <input id="fSubject" name="subject" list="subjectList" placeholder="예: 통합과학" autocomplete="off" maxlength="20">
-        <datalist id="subjectList"></datalist>
+    <section class="hero" id="hero" aria-live="polite">
+      <div class="eyebrow">가장 급한 일정</div>
+      <h2 id="heroTitle">아직 등록한 일정이 없어요</h2>
+      <p class="meta" id="heroMeta">수행평가 하나만 넣어도 이 화면이 D-day 판으로 바뀝니다.</p>
+      <div class="row">
+        <button class="primary" id="heroTimer" type="button" hidden>공부 시작</button>
+        <button class="ghost" id="heroAdd" type="button">＋ 일정 추가</button>
       </div>
-      <div class="field">
-        <label for="fType">종류</label>
-        <select id="fType" name="type">
-          <option>수행평가</option><option>시험</option><option>과제</option><option>공부</option>
-        </select>
-      </div>
-    </div>
-    <div class="field">
-      <label for="fTitle">할 일</label>
-      <input id="fTitle" name="title" placeholder="예: 탐구 보고서 초안 쓰기" maxlength="60" required>
-    </div>
-    <div class="grid2">
-      <div class="field">
-        <label for="fDue">마감일</label>
-        <input id="fDue" name="due" type="date" required>
-      </div>
-      <div class="field">
-        <label for="fGoal">목표 시간(분)</label>
-        <input id="fGoal" name="goalMin" type="number" inputmode="numeric" min="0" max="6000" step="10" value="60">
-      </div>
-    </div>
-    <div class="form-actions">
-      <button class="primary" type="submit">추가하기</button>
-      <button class="ghost" type="button" id="cancelAdd">취소</button>
-    </div>
-  </form>
+    </section>
 
-  <div class="toolbar">
-    <div class="filter" role="group" aria-label="일정 필터">
-      <button class="chip" type="button" data-filter="all" aria-pressed="true">전체</button>
-      <button class="chip" type="button" data-filter="수행평가" aria-pressed="false">수행평가</button>
-      <button class="chip" type="button" data-filter="시험" aria-pressed="false">시험</button>
-      <button class="chip" type="button" data-filter="과제" aria-pressed="false">과제</button>
-      <button class="chip" type="button" data-filter="완료" aria-pressed="false">완료</button>
+    <form class="add" id="addForm" hidden>
+      <div class="grid2">
+        <div class="field">
+          <label for="fSubject">과목</label>
+          <input id="fSubject" name="subject" list="subjectList" placeholder="예: 통합과학" autocomplete="off" maxlength="20">
+          <datalist id="subjectList"></datalist>
+        </div>
+        <div class="field">
+          <label for="fType">종류</label>
+          <select id="fType" name="type">
+            <option>수행평가</option><option>시험</option><option>과제</option><option>공부</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="fTitle">할 일</label>
+        <input id="fTitle" name="title" placeholder="예: 탐구 보고서 초안 쓰기" maxlength="60" required>
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label for="fDue">마감일</label>
+          <input id="fDue" name="due" type="date" required>
+        </div>
+        <div class="field">
+          <label for="fGoal">목표 시간(분)</label>
+          <input id="fGoal" name="goalMin" type="number" inputmode="numeric" min="0" max="6000" step="10" value="60">
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="primary" type="submit">추가하기</button>
+        <button class="ghost" type="button" id="cancelAdd">취소</button>
+      </div>
+    </form>
+
+    <div class="toolbar">
+      <div class="filter" role="group" aria-label="일정 필터">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">전체</button>
+        <button class="chip" type="button" data-filter="수행평가" aria-pressed="false">수행평가</button>
+        <button class="chip" type="button" data-filter="시험" aria-pressed="false">시험</button>
+        <button class="chip" type="button" data-filter="과제" aria-pressed="false">과제</button>
+        <button class="chip" type="button" data-filter="완료" aria-pressed="false">완료</button>
+      </div>
+    </div>
+
+    <ul class="list" id="list"></ul>
+    <p class="empty" id="empty" hidden>조건에 맞는 일정이 없어요. <br>＋ 일정 추가로 하나씩 채워 보세요.</p>
+
+    <div class="foot">
+      <p>기록은 이 브라우저(내 기기)에만 저장됩니다. 서버로 보내지 않아요.<br>브라우저 기록을 지우면 함께 사라지니 가끔 내보내기로 백업하세요.</p>
+      <div class="btns">
+        <button class="sm" type="button" id="exportBtn">내보내기</button>
+        <button class="sm" type="button" id="importBtn">가져오기</button>
+        <input id="importFile" type="file" accept="application/json,.json" hidden>
+      </div>
     </div>
   </div>
 
-  <ul class="list" id="list"></ul>
-  <p class="empty" id="empty" hidden>조건에 맞는 일정이 없어요. <br>＋ 일정 추가로 하나씩 채워 보세요.</p>
+  <!-- ================= 루브릭 화면 ================= -->
+  <div id="viewRubric" role="tabpanel" aria-labelledby="tabRubric" hidden>
+    <section class="sec-h">
+      <h2>1클릭 루브릭 프리셋</h2>
+      <span class="hint">누르면 바로 시작</span>
+    </section>
+    <div class="preset-grid" id="presetGrid"></div>
 
-  <div class="foot">
-    <p>기록은 이 브라우저(내 기기)에만 저장됩니다. 서버로 보내지 않아요.<br>브라우저 기록을 지우면 함께 사라지니 가끔 내보내기로 백업하세요.</p>
-    <div class="btns">
-      <button class="sm" type="button" id="exportBtn">내보내기</button>
-      <button class="sm" type="button" id="importBtn">가져오기</button>
-      <input id="importFile" type="file" accept="application/json,.json" hidden>
-    </div>
+    <section class="sec-h">
+      <h2>내 루브릭</h2>
+      <span class="hint" id="rubricCountHint">0개</span>
+    </section>
+    <ul class="rlist" id="rubricList"></ul>
+    <p class="empty" id="rubricEmpty" hidden>아직 루브릭이 없어요.<br>위 프리셋을 누르면 1초 만에 만들어집니다.</p>
+
+    <p class="note">예상 점수는 내가 고른 수준을 배점에 따라 계산한 값이에요. 실제 성적은 선생님의 채점 기준과 수업 중 관찰에 따라 달라질 수 있습니다.</p>
   </div>
 </div>
+
+<!-- 루브릭 편집 시트 -->
+<div class="sheet" id="rubricSheet" hidden role="dialog" aria-modal="true" aria-label="루브릭 편집"></div>
+
+<!-- 인쇄 전용 영역 -->
+<div id="printArea" aria-hidden="true"></div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <noscript><p style="padding:16px;text-align:center">이 도구는 자바스크립트가 필요합니다.</p></noscript>
@@ -216,12 +449,139 @@
   var KEY = "rubric-check.v1";
   var MAX_SESSION_SEC = 4 * 3600; // 한 번에 4시간을 넘기면 자동 종료
   var TYPES = ["수행평가", "시험", "과제", "공부"];
-  var PRIORITY_LABEL = { 3: "높음", 2: "보통", 1: "낮음" };
 
-  var state = { v: 1, tasks: [], active: null };
+  /* 평가 수준: 라벨과 배점 반영 비율 */
+  var LEVELS = [
+    { label: "매우 잘함", short: "매우", ratio: 1.00 },
+    { label: "잘함", short: "잘함", ratio: 0.85 },
+    { label: "보통", short: "보통", ratio: 0.70 },
+    { label: "미흡", short: "미흡", ratio: 0.50 }
+  ];
+
+  /* 과목별 수행평가 루브릭 프리셋 (배점 합계 100점) */
+  var PRESETS = [
+    {
+      id: "korean-report", icon: "📄", subject: "국어", name: "국어 · 보고서 쓰기",
+      tag: "독서·탐구 보고서", title: "국어 보고서",
+      criteria: [
+        { name: "주제의 참신함과 문제의식", points: 15, desc: "왜 이 주제를 골랐는지 궁금증이 드러나게" },
+        { name: "자료의 신뢰성과 다양성", points: 15, desc: "출처 2~3개 이상, 공식 자료·논문 우선" },
+        { name: "내용의 논리적 구성", points: 25, desc: "서론-본론-결론이 한 줄기로 이어지는지" },
+        { name: "근거와 인용의 적절성", points: 15, desc: "주장마다 근거를 붙이고 인용은 따옴표로" },
+        { name: "어휘와 문장 표현", points: 15, desc: "번역투·구어체를 걷어내고 문장 길이 조절" },
+        { name: "형식(분량·목차·출처 표기)", points: 15, desc: "분량, 목차, 출처 표기 형식까지" }
+      ],
+      checks: [
+        "제목·목차·소제목 넣기",
+        "출처(저자·연도·링크) 2개 이상 적기",
+        "요구 분량 ±10% 안인지 확인",
+        "맞춤법·띄어쓰기 검사",
+        "표·그래프에 번호와 설명 붙이기",
+        "파일명 규칙(학번_이름_과목) 확인",
+        "제출 형식(한글/PDF) 확인"
+      ]
+    },
+    {
+      id: "english-presentation", icon: "🎤", subject: "영어", name: "영어 · 발표",
+      tag: "Speaking", title: "영어 발표",
+      criteria: [
+        { name: "주제 적합성과 구성", points: 20, desc: "도입-전개-마무리가 3분 안에 들어오는지" },
+        { name: "발음·억양·속도", points: 20, desc: "끊어 읽기, 너무 빠르지 않게" },
+        { name: "문법과 어휘의 정확성", points: 20, desc: "외운 문장일수록 시제·수 일치 확인" },
+        { name: "시각자료(슬라이드) 활용", points: 15, desc: "키워드 중심, 글자 크기 24pt 이상" },
+        { name: "청중과의 상호작용·태도", points: 15, desc: "아이컨택트, 질문에 대한 반응" },
+        { name: "시간 준수", points: 10, desc: "제한 시간 ±10% 안" }
+      ],
+      checks: [
+        "대본 소리 내어 3번 읽기",
+        "타이머로 제한 시간 재 보기",
+        "슬라이드 글자 24pt 이상",
+        "슬라이드는 문장 대신 키워드만",
+        "예상 질문 3개와 답 준비",
+        "첫 문장·마지막 문장 외우기",
+        "리허설 녹음해서 다시 듣기"
+      ]
+    },
+    {
+      id: "english-essay", icon: "✍️", subject: "영어", name: "영어 · 에세이",
+      tag: "Writing", title: "영어 에세이",
+      criteria: [
+        { name: "논제의 명확성(주제문)", points: 15, desc: "첫 단락에 주장 한 문장" },
+        { name: "단락 구성과 논리 전개", points: 25, desc: "단락마다 중심 문장 하나" },
+        { name: "근거·예시의 구체성", points: 20, desc: "경험·자료·수치로 뒷받침" },
+        { name: "어휘와 표현의 적절성", points: 15, desc: "반복 단어 바꾸기, 어색한 콩글리시 점검" },
+        { name: "문법·문장 구조의 정확성", points: 15, desc: "시제·관사·전치사" },
+        { name: "형식(단어 수·인용·파일)", points: 10, desc: "제한 단어 수 ±10%" }
+      ],
+      checks: [
+        "주제문 한 문장으로 쓰기",
+        "단어 수 세기(제한 ±10%)",
+        "단락마다 중심 문장 하나",
+        "접속어로 흐름 표시",
+        "철자·문법 검사기 돌리기",
+        "인용한 자료 출처 표기",
+        "파일명 규칙 확인"
+      ]
+    },
+    {
+      id: "math-inquiry", icon: "📐", subject: "수학", name: "수학 · 탐구 보고서",
+      tag: "탐구·증명", title: "수학 탐구 보고서",
+      criteria: [
+        { name: "탐구 주제의 수학적 타당성", points: 20, desc: "교육과정 안의 개념으로 풀 수 있는 주제인지" },
+        { name: "개념·원리의 정확한 활용", points: 25, desc: "정의와 정리를 정확히 인용" },
+        { name: "풀이·증명의 논리적 완결성", points: 25, desc: "건너뛴 단계 없이" },
+        { name: "기호·식·그래프 표현의 정확성", points: 15, desc: "축 이름·단위·범례" },
+        { name: "결론과 성찰(확장 아이디어)", points: 15, desc: "더 알아볼 점 한 가지" }
+      ],
+      checks: [
+        "조건과 가정 먼저 쓰기",
+        "계산 두 번 검산",
+        "그래프 축 이름·단위 표시",
+        "사용한 정리·공식 이름 밝히기",
+        "특수한 경우(0, 음수) 확인",
+        "결론이 처음 질문에 답하는지 확인"
+      ]
+    },
+    {
+      id: "science-experiment", icon: "🧪", subject: "과학", name: "과학 · 실험 보고서",
+      tag: "탐구 실험", title: "과학 실험 보고서",
+      criteria: [
+        { name: "실험 목적과 가설 설정", points: 15, desc: "검증 가능한 문장으로" },
+        { name: "실험 설계(변인 통제)", points: 20, desc: "조작·통제·종속 변인 구분" },
+        { name: "데이터 기록과 처리", points: 20, desc: "표와 그래프, 반복 측정" },
+        { name: "결과 해석과 오차 분석", points: 25, desc: "오차 원인 2가지 이상" },
+        { name: "결론과 고찰", points: 10, desc: "가설 채택·기각과 그 이유" },
+        { name: "형식과 안전 수칙", points: 10, desc: "단위 통일, 참고문헌" }
+      ],
+      checks: [
+        "조작·통제·종속 변인 표시",
+        "측정 3회 이상 반복",
+        "표와 그래프로 정리",
+        "오차 원인 2가지 이상 쓰기",
+        "단위 기호 통일",
+        "안전 장구 착용 확인",
+        "참고문헌 표기"
+      ]
+    },
+    {
+      id: "blank", icon: "✏️", subject: "", name: "직접 만들기", tag: "내 기준으로",
+      title: "새 루브릭",
+      criteria: [
+        { name: "내용의 충실성", points: 40, desc: "요구한 내용을 모두 담았는지" },
+        { name: "구성과 논리", points: 30, desc: "순서와 흐름" },
+        { name: "표현과 형식", points: 30, desc: "어법, 분량, 형식" }
+      ],
+      checks: ["요구 사항 목록과 하나씩 대조", "제출 형식·파일명 확인", "마감 시각 확인"]
+    }
+  ];
+
+  var state = { v: 1, tasks: [], active: null, rubrics: [] };
   var filter = "all";
   var tickTimer = null;
   var toastTimer = null;
+  var view = "schedule";
+  var editingId = null;
+  var saveTimer = null;
 
   /* ---------- date helpers ---------- */
   function pad(n) { return (n < 10 ? "0" : "") + n; }
@@ -263,6 +623,11 @@
     var rest = m % 60;
     return h + "시간" + (rest ? " " + rest + "분" : "");
   }
+  function dateLabelKo(s) {
+    var d = parseDate(s);
+    if (!d) return s || "";
+    return d.getFullYear() + ". " + (d.getMonth() + 1) + ". " + d.getDate() + ".";
+  }
 
   /* ---------- storage ---------- */
   function load() {
@@ -273,10 +638,15 @@
       if (!data || !Array.isArray(data.tasks)) return;
       state.tasks = data.tasks.map(normalizeTask).filter(Boolean);
       state.active = data.active && data.active.taskId ? data.active : null;
+      state.rubrics = Array.isArray(data.rubrics) ? data.rubrics.map(normalizeRubric).filter(Boolean) : [];
     } catch (e) { /* 저장소를 못 쓰는 환경이면 메모리로만 동작 */ }
   }
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function saveSoon() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () { save(); }, 350);
   }
   function normalizeTask(t) {
     if (!t || typeof t !== "object") return null;
@@ -296,11 +666,50 @@
       created: Number(t.created) || Date.now()
     };
   }
-  function uid() {
-    return "t" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  function clamp(n, lo, hi) { return Math.max(lo, Math.min(hi, n)); }
+  function normalizeRubric(r) {
+    if (!r || typeof r !== "object") return null;
+    var criteria = (Array.isArray(r.criteria) ? r.criteria : []).filter(function (c) {
+      return c && typeof c === "object";
+    }).slice(0, 20).map(function (c, i) {
+      var lv = (c.level === null || c.level === undefined || c.level === "") ? null : clamp(Math.round(Number(c.level)), 0, 3);
+      return {
+        id: String(c.id || ("c" + i + uid())),
+        name: String(c.name || "평가 기준").slice(0, 60),
+        points: clamp(Math.round(Number(c.points) || 0), 0, 100),
+        level: (lv !== null && isFinite(lv)) ? lv : null,
+        desc: String(c.desc || "").slice(0, 120)
+      };
+    });
+    var checks = (Array.isArray(r.checks) ? r.checks : []).filter(function (c) {
+      return c && typeof c === "object";
+    }).slice(0, 40).map(function (c, i) {
+      return { id: String(c.id || ("k" + i + uid())), text: String(c.text || "").slice(0, 80), done: !!c.done };
+    });
+    var tasks = Array.isArray(state.tasks) ? state.tasks : [];
+    var taskId = null;
+    if (r.taskId) {
+      for (var i = 0; i < tasks.length; i++) if (tasks[i].id === r.taskId) taskId = r.taskId;
+    }
+    return {
+      id: String(r.id || uid("r")),
+      title: String(r.title || "새 루브릭").slice(0, 60),
+      subject: String(r.subject || "").slice(0, 20),
+      presetId: String(r.presetId || "blank"),
+      due: parseDate(r.due) ? r.due : "",
+      taskId: taskId,
+      criteria: criteria,
+      checks: checks,
+      memo: String(r.memo || "").slice(0, 2000),
+      created: Number(r.created) || Date.now(),
+      updated: Number(r.updated) || Date.now()
+    };
+  }
+  function uid(p) {
+    return (p || "t") + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   }
 
-  /* ---------- domain actions ---------- */
+  /* ---------- 도메인: 일정 ---------- */
   function addTask(input) {
     var t = normalizeTask({
       id: uid(),
@@ -325,6 +734,7 @@
   function removeTask(id) {
     if (state.active && state.active.taskId === id) stopTimer(true);
     state.tasks = state.tasks.filter(function (t) { return t.id !== id; });
+    state.rubrics.forEach(function (r) { if (r.taskId === id) r.taskId = null; });
     save();
     render();
   }
@@ -370,6 +780,87 @@
     if (!state.active) return 0;
     var s = Math.floor((Date.now() - state.active.start) / 1000);
     return s > MAX_SESSION_SEC ? MAX_SESSION_SEC : s;
+  }
+
+  /* ---------- 도메인: 루브릭 ---------- */
+  function findRubric(id) {
+    for (var i = 0; i < state.rubrics.length; i++) if (state.rubrics[i].id === id) return state.rubrics[i];
+    return null;
+  }
+  function findPreset(id) {
+    for (var i = 0; i < PRESETS.length; i++) if (PRESETS[i].id === id) return PRESETS[i];
+    return null;
+  }
+  function makeCriteria(list) {
+    return list.map(function (c, i) {
+      return { id: "c" + i + uid(), name: c.name, points: c.points, level: null, desc: c.desc || "" };
+    });
+  }
+  function makeChecks(list) {
+    return list.map(function (t, i) { return { id: "k" + i + uid(), text: t, done: false }; });
+  }
+  /** 프리셋을 루브릭에 적용(기존 기준·체크리스트 교체) */
+  function applyPreset(r, presetId, keepTitle) {
+    var p = findPreset(presetId) || findPreset("blank");
+    r.presetId = p.id;
+    r.criteria = makeCriteria(p.criteria);
+    r.checks = makeChecks(p.checks);
+    if (!keepTitle) { r.title = p.title; }
+    if (p.subject && !r.subject) r.subject = p.subject;
+    r.updated = Date.now();
+    return r;
+  }
+  function createFromPreset(presetId) {
+    var p = findPreset(presetId) || findPreset("blank");
+    var r = normalizeRubric({
+      id: uid("r"), title: p.title, subject: p.subject, presetId: p.id,
+      criteria: makeCriteria(p.criteria), checks: makeChecks(p.checks), created: Date.now()
+    });
+    state.rubrics.unshift(r);
+    save();
+    renderRubricView();
+    return r;
+  }
+  function removeRubric(id) {
+    state.rubrics = state.rubrics.filter(function (r) { return r.id !== id; });
+    save();
+    renderRubricView();
+  }
+  /** 가중 평균: 평가한 항목의 배점을 기준으로 100점 환산 */
+  function rubricScore(r) {
+    if (!r) return { score: null, assessed: 0, total: 0, maxPoints: 0, gotPoints: 0, checkDone: 0, checkTotal: 0 };
+    var got = 0, maxOfAssessed = 0, maxPoints = 0, assessed = 0, checkDone = 0;
+    r.criteria.forEach(function (c) {
+      maxPoints += c.points;
+      if (c.level === null) return;
+      assessed++;
+      got += c.points * LEVELS[c.level].ratio;
+      maxOfAssessed += c.points;
+    });
+    r.checks.forEach(function (c) { if (c.done) checkDone++; });
+    return {
+      score: maxOfAssessed > 0 ? Math.round(got / maxOfAssessed * 100) : null,
+      assessed: assessed,
+      total: r.criteria.length,
+      maxPoints: maxPoints,
+      gotPoints: got,
+      checkDone: checkDone,
+      checkTotal: r.checks.length
+    };
+  }
+  function gradeOf(score) {
+    if (score === null) return { label: "미평가", cls: "na" };
+    if (score >= 90) return { label: "A 예상", cls: "" };
+    if (score >= 80) return { label: "B 예상", cls: "" };
+    if (score >= 70) return { label: "C 예상", cls: "" };
+    if (score >= 60) return { label: "D 예상", cls: "" };
+    return { label: "E 예상", cls: "" };
+  }
+  /** 한 단계 올렸을 때 오르는 점수(배점, 100점 환산 아님) */
+  function stepGain(c) {
+    if (c.level === null || c.level <= 0) return 0;
+    var g = c.points * (LEVELS[c.level - 1].ratio - LEVELS[c.level].ratio);
+    return Math.round(g * 10) / 10;
   }
 
   /* ---------- stats ---------- */
@@ -505,26 +996,258 @@
     renderStats();
     renderHero();
     renderList();
+    renderCounts();
     ensureTick();
   }
 
-  /* ---------- timer loop ---------- */
-  function ensureTick() {
-    if (state.active && !tickTimer) {
-      tickTimer = setInterval(function () {
-        if (!state.active) { clearInterval(tickTimer); tickTimer = null; return; }
-        var sec = elapsedSec();
-        if (sec >= MAX_SESSION_SEC) { stopTimer(true); toast("4시간이 지나 자동으로 저장했어요"); return; }
-        renderHero();
-        var running = document.querySelector('.timer.running');
-        if (running) running.textContent = "■ " + clock(sec) + " 그만";
-        var spent = running && running.parentElement ? running.parentElement.querySelector(".spent") : null;
-        var t = state.active ? findTask(state.active.taskId) : null;
-        if (spent && t) spent.textContent = minLabel(t.spentSec + sec) + " / " + t.goalMin + "분";
-        renderStats();
-      }, 1000);
+  /* ---------- 루브릭 화면 렌더 ---------- */
+  function renderPresets() {
+    document.getElementById("presetGrid").innerHTML = PRESETS.map(function (p) {
+      return '<button class="preset" type="button" data-preset="' + esc(p.id) + '" aria-label="' + esc(p.name) + ' 루브릭 만들기">' +
+        '<span class="pi" aria-hidden="true">' + p.icon + '</span>' +
+        '<span class="pn">' + esc(p.name) + '</span>' +
+        '<span class="pd">' + esc(p.tag) + ' · 기준 ' + p.criteria.length + '개</span>' +
+        '<span class="pp">1클릭으로 시작 →</span>' +
+      '</button>';
+    }).join("");
+  }
+  function rubricCardHTML(r) {
+    var s = rubricScore(r);
+    var dday = r.taskId && findTask(r.taskId) ? findTask(r.taskId).due : r.due;
+    var pct = s.checkTotal ? Math.round(s.checkDone / s.checkTotal * 100) : 0;
+    var scoreTxt = s.score === null ? "—" : String(s.score);
+    return '<li class="rcard" data-rid="' + esc(r.id) + '">' +
+      '<button class="rb-main" type="button" data-open="' + esc(r.id) + '">' +
+        '<h3>' + esc(r.title) + '</h3>' +
+        '<p class="rmeta">' + (r.subject ? esc(r.subject) + " · " : "") +
+          "기준 " + s.total + "개 · 체크 " + s.checkDone + "/" + s.checkTotal +
+          (dday ? " · " + esc(ddayLabel(dday)) : "") + '</p>' +
+        '<div class="rb-bar" aria-hidden="true"><span style="width:' + pct + '%"></span></div>' +
+        '<div class="rb-line">제출 전 점검 ' + pct + "%" + (s.assessed < s.total ? " · 미평가 " + (s.total - s.assessed) + "개" : "") + '</div>' +
+      '</button>' +
+      '<div class="rb-badge' + (s.score === null ? " na" : "") + '" aria-label="예상 점수">' +
+        '<b>' + scoreTxt + '</b><span>' + (s.score === null ? "미평가" : "점") + '</span>' +
+      '</div>' +
+    '</li>';
+  }
+  function renderRubricView() {
+    var list = document.getElementById("rubricList");
+    var empty = document.getElementById("rubricEmpty");
+    list.innerHTML = state.rubrics.map(rubricCardHTML).join("");
+    empty.hidden = state.rubrics.length > 0;
+    document.getElementById("rubricCountHint").textContent = state.rubrics.length + "개";
+    renderCounts();
+  }
+  function renderCounts() {
+    var tc = document.getElementById("tabTaskCnt");
+    var rc = document.getElementById("tabRubricCnt");
+    var open = state.tasks.filter(function (t) { return !t.done; }).length;
+    if (tc) { tc.textContent = open; tc.hidden = open === 0; }
+    if (rc) { rc.textContent = state.rubrics.length; rc.hidden = state.rubrics.length === 0; }
+  }
+
+  /* ---------- 편집 시트 ---------- */
+  function scoreBoxHTML(r) {
+    var s = rubricScore(r);
+    var g = gradeOf(s.score);
+    var left = s.total - s.assessed;
+    return '<div class="scorebox" id="rbScoreBox">' +
+      '<div><div class="big">' + (s.score === null ? "—" : s.score) + '<small>점</small></div></div>' +
+      '<div class="grade ' + g.cls + '">' + g.label + '</div>' +
+      '<div class="smeta">' +
+        '평가 <b>' + s.assessed + '/' + s.total + '</b>개 항목 기준 · 배점 합 <b>' + s.maxPoints + '점</b><br>' +
+        (left > 0 ? '남은 ' + left + '개 항목을 고르면 점수가 확정돼요.' : '모든 항목을 평가했어요.') +
+      '</div>' +
+    '</div>';
+  }
+  function critHTML(c, i) {
+    var gain = stepGain(c);
+    return '<div class="crit" data-cid="' + esc(c.id) + '">' +
+      '<div class="crit-h">' +
+        '<span class="crit-n">' + (i + 1) + '</span>' +
+        '<input type="text" data-f="cname" value="' + esc(c.name) + '" maxlength="60" aria-label="' + (i + 1) + '번 평가 기준 이름">' +
+        '<button class="icon" type="button" data-delcrit aria-label="평가 기준 삭제">✕</button>' +
+      '</div>' +
+      (c.desc ? '<p class="crit-d">' + esc(c.desc) + '</p>' : '') +
+      '<div class="lv" role="group" aria-label="' + esc(c.name) + ' 수준">' +
+        LEVELS.map(function (l, li) {
+          return '<button class="lvbtn" type="button" data-lv="' + li + '" aria-pressed="' + (c.level === li ? "true" : "false") + '">' + esc(l.label) + '</button>';
+        }).join("") +
+      '</div>' +
+      '<div class="crit-f">' +
+        '<label class="pts"><input type="number" data-f="points" inputmode="numeric" min="0" max="100" step="5" value="' + c.points + '" aria-label="배점"><span>점</span></label>' +
+        '<span class="delta" data-delta>' +
+          (c.level === null ? "" : (gain > 0 ? "+" + gain + "점 가능" : "최고 수준")) +
+        '</span><span class="gap"></span>' +
+        '<span class="conv">' + (c.level === null ? "수준을 골라 주세요" : "환산 " + Math.round(c.points * LEVELS[c.level].ratio * 10) / 10 + "점") + '</span>' +
+      '</div>' +
+    '</div>';
+  }
+  function checkHTML(c, i) {
+    return '<label class="chk' + (c.done ? " on" : "") + '">' +
+      '<input type="checkbox" data-check="' + esc(c.id) + '"' + (c.done ? " checked" : "") + ' aria-label="' + esc(c.text || ("체크 " + (i + 1))) + '">' +
+      '<input type="text" data-f="ctext" value="' + esc(c.text) + '" maxlength="80" aria-label="체크리스트 ' + (i + 1) + '번 항목">' +
+      '<button class="icon" type="button" data-delcheck aria-label="체크 항목 삭제">✕</button>' +
+    '</label>';
+  }
+  function renderEditor() {
+    var r = findRubric(editingId);
+    var sheet = document.getElementById("rubricSheet");
+    if (!r) { sheet.hidden = true; return; }
+    var s = rubricScore(r);
+    var g = gradeOf(s.score);
+    var taskOpts = '<option value="">연결 안 함</option>' + state.tasks.filter(function (t) { return !t.done; }).map(function (t) {
+      return '<option value="' + esc(t.id) + '"' + (r.taskId === t.id ? " selected" : "") + '>' + esc(t.title) + " (" + esc(t.due) + ")</option>";
+    }).join("");
+
+    sheet.innerHTML =
+      '<div class="sheet-wrap">' +
+        '<div class="sheet-head">' +
+          '<button class="icon" type="button" data-close aria-label="닫기">✕</button>' +
+          '<div class="sheet-t">' +
+            '<input class="sheet-title" type="text" data-f="title" value="' + esc(r.title) + '" maxlength="60" aria-label="루브릭 제목">' +
+            '<p class="sheet-sub" id="sheetSub">' + (r.subject ? esc(r.subject) + " · " : "") + "기준 " + s.total + "개 · 자동 저장" + '</p>' +
+          '</div>' +
+          '<button class="sm ghost" type="button" data-print>인쇄</button>' +
+        '</div>' +
+        '<div class="sheet-body">' +
+          scoreBoxHTML(r) +
+
+          '<div class="block">' +
+            '<h3>기본 정보</h3>' +
+            '<div class="fgrid">' +
+              '<div class="field"><label for="rbSubject">과목</label><input id="rbSubject" type="text" data-f="subject" value="' + esc(r.subject) + '" maxlength="20" placeholder="예: 통합과학"></div>' +
+              '<div class="field"><label for="rbDue">마감일</label><input id="rbDue" type="date" data-f="due" value="' + esc(r.due) + '"></div>' +
+            '</div>' +
+            '<div class="field"><label for="rbTask">연결할 일정(선택)</label><select id="rbTask" data-f="taskId">' + taskOpts + '</select></div>' +
+            '<div class="field" style="margin-bottom:0"><label for="rbPreset">루브릭 프리셋 바꾸기</label>' +
+              '<select id="rbPreset" data-f="preset">' +
+                PRESETS.map(function (p) {
+                  return '<option value="' + esc(p.id) + '"' + (r.presetId === p.id ? " selected" : "") + '>' + esc(p.name) + '</option>';
+                }).join("") +
+              '</select>' +
+              '<p class="note" style="margin-top:6px">프리셋을 바꾸면 평가 기준과 체크리스트가 새로 채워집니다(내용은 덮어써요).</p>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="block">' +
+            '<h3>평가 기준 <span class="hint">배점 합 ' + s.maxPoints + '점</span></h3>' +
+            r.criteria.map(critHTML).join("") +
+            '<button class="sm" type="button" data-addcrit style="width:100%">＋ 평가 기준 추가</button>' +
+          '</div>' +
+
+          '<div class="block">' +
+            '<h3>제출 전 체크리스트 <span class="hint" id="chkHint">' + s.checkDone + '/' + s.checkTotal + '</span></h3>' +
+            r.checks.map(checkHTML).join("") +
+            '<button class="sm" type="button" data-addcheck style="width:100%">＋ 체크 항목 추가</button>' +
+          '</div>' +
+
+          '<div class="block">' +
+            '<h3>메모</h3>' +
+            '<textarea data-f="memo" placeholder="선생님이 강조한 내용, 감점됐던 부분, 준비물…" aria-label="메모" maxlength="2000">' + esc(r.memo) + '</textarea>' +
+          '</div>' +
+
+          '<div class="danger">' +
+            '<button class="sm" type="button" data-print>🖨 인쇄 · PDF로 저장</button>' +
+            '<button class="sm" type="button" data-delrb>이 루브릭 삭제</button>' +
+          '</div>' +
+          '<p class="note">인쇄 창에서 프린터 대신 <b>‘PDF로 저장’</b>을 고르면 파일로 받을 수 있어요. 아이폰은 공유 → 프린트 → 두 손가락으로 확대하면 PDF가 됩니다.</p>' +
+        '</div>' +
+        '<div class="sheet-foot">' +
+          '<div class="sc"><b id="sheetScore">' + (s.score === null ? "—" : s.score) + '</b><span>점</span><em id="sheetGrade">' + g.label + '</em></div>' +
+          '<button class="primary" type="button" data-print>인쇄 · PDF</button>' +
+        '</div>' +
+      '</div>';
+
+    sheet.hidden = false;
+    document.body.classList.add("sheet-open");
+  }
+  function updateScoreUI() {
+    var r = findRubric(editingId);
+    if (!r) return;
+    var s = rubricScore(r);
+    var g = gradeOf(s.score);
+    var box = document.getElementById("rbScoreBox");
+    if (box) box.outerHTML = scoreBoxHTML(r);
+    var sc = document.getElementById("sheetScore");
+    if (sc) sc.textContent = s.score === null ? "—" : String(s.score);
+    var gr = document.getElementById("sheetGrade");
+    if (gr) gr.textContent = g.label;
+    var ch = document.getElementById("chkHint");
+    if (ch) ch.textContent = s.checkDone + "/" + s.checkTotal;
+    var sub = document.getElementById("sheetSub");
+    if (sub) sub.textContent = (r.subject ? r.subject + " · " : "") + "기준 " + s.total + "개 · 자동 저장";
+    // 각 기준의 델타/환산 표시 갱신
+    var rows = document.querySelectorAll("#rubricSheet .crit");
+    Array.prototype.forEach.call(rows, function (row) {
+      var cid = row.getAttribute("data-cid");
+      var c = null;
+      for (var i = 0; i < r.criteria.length; i++) if (r.criteria[i].id === cid) c = r.criteria[i];
+      if (!c) return;
+      var d = row.querySelector("[data-delta]");
+      var conv = row.querySelector(".conv");
+      var gain = stepGain(c);
+      if (d) d.textContent = c.level === null ? "" : (gain > 0 ? "+" + gain + "점 가능" : "최고 수준");
+      if (conv) conv.textContent = c.level === null ? "수준을 골라 주세요" : "환산 " + Math.round(c.points * LEVELS[c.level].ratio * 10) / 10 + "점";
+    });
+  }
+  function closeEditor() {
+    save();
+    editingId = null;
+    var sheet = document.getElementById("rubricSheet");
+    sheet.hidden = true;
+    sheet.innerHTML = "";
+    document.body.classList.remove("sheet-open");
+    renderRubricView();
+    if (location.hash && location.hash.indexOf("#rubric") === 0) {
+      try { history.replaceState(null, "", location.pathname + location.search + "#rubric"); } catch (e) {}
     }
-    if (!state.active && tickTimer) { clearInterval(tickTimer); tickTimer = null; }
+  }
+
+  /* ---------- 인쇄 ---------- */
+  function buildPrint(id) {
+    var r = findRubric(id || editingId);
+    if (!r) return false;
+    var s = rubricScore(r);
+    var g = gradeOf(s.score);
+    var dday = r.taskId && findTask(r.taskId) ? findTask(r.taskId).due : r.due;
+    var rows = r.criteria.map(function (c, i) {
+      var lv = c.level === null ? "—" : LEVELS[c.level].label;
+      var conv = c.level === null ? "—" : String(Math.round(c.points * LEVELS[c.level].ratio * 10) / 10);
+      return '<tr><td>' + (i + 1) + '. ' + esc(c.name) +
+        (c.desc ? '<span class="p-desc">' + esc(c.desc) + '</span>' : "") +
+        '</td><td class="num">' + c.points + '</td><td>' + esc(lv) + '</td><td class="num">' + conv + '</td></tr>';
+    }).join("");
+    var checks = r.checks.map(function (c) {
+      return '<li class="' + (c.done ? "on" : "") + '"><span class="box">' + (c.done ? "☑" : "☐") + '</span>' + esc(c.text) + '</li>';
+    }).join("");
+    var meta = [];
+    if (r.subject) meta.push(esc(r.subject));
+    meta.push("예상 점수 기준 " + s.assessed + "/" + s.total + "개 항목");
+    if (dday) meta.push(esc(ddayLabel(dday)) + " (" + esc(dday) + ")");
+
+    document.getElementById("printArea").innerHTML =
+      '<div class="p-sheet">' +
+        '<div class="p-head">' +
+          '<div style="flex:1"><h1>' + esc(r.title) + '</h1>' +
+          '<p class="p-sub">' + meta.join(" · ") + '</p>' +
+          '<p class="p-info"><span>이름 <i></i></span><span>학번 <i></i></span><span>제출일 <i></i></span></p></div>' +
+          '<div class="p-score"><b>' + (s.score === null ? "—" : s.score) + '</b><span>/ 100점</span><em>' + (s.score === null ? "미평가" : g.label) + '</em></div>' +
+        '</div>' +
+        '<table>' +
+          '<thead><tr><th>평가 기준</th><th class="num">배점</th><th>수준</th><th class="num">환산</th></tr></thead>' +
+          '<tbody>' + rows + '</tbody>' +
+        '</table>' +
+        '<h2>제출 전 체크리스트 (' + s.checkDone + '/' + s.checkTotal + ')</h2>' +
+        '<ul class="p-checks">' + checks + '</ul>' +
+        (r.memo ? '<h2>메모</h2><p class="p-memo">' + esc(r.memo) + '</p>' : '') +
+        '<div class="p-foot"><span>루브릭 체크 · msk7475.github.io/rubric-check</span><span>' + dateLabelKo(todayStr()) + ' 인쇄</span></div>' +
+      '</div>';
+    return true;
+  }
+  function printRubric(id) {
+    if (!buildPrint(id)) { toast("루브릭을 찾지 못했어요"); return; }
+    try { window.print(); } catch (e) { toast("이 브라우저에서는 인쇄를 지원하지 않아요"); }
   }
 
   /* ---------- toast ---------- */
@@ -534,6 +1257,24 @@
     el.classList.add("show");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2200);
+  }
+
+  /* ---------- 화면 전환 ---------- */
+  function setView(v, push) {
+    var next = v === "rubric" ? "rubric" : "schedule";
+    var changed = next !== view;
+    view = next;
+    var sc = document.getElementById("viewSchedule");
+    var rv = document.getElementById("viewRubric");
+    sc.hidden = view !== "schedule";
+    rv.hidden = view !== "rubric";
+    document.getElementById("tabSchedule").setAttribute("aria-selected", view === "schedule" ? "true" : "false");
+    document.getElementById("tabRubric").setAttribute("aria-selected", view === "rubric" ? "true" : "false");
+    if (view === "rubric") renderRubricView();
+    if (push) {
+      try { history.replaceState(null, "", location.pathname + location.search + (view === "rubric" ? "#rubric" : "")); } catch (e) {}
+    }
+    if (changed) { try { window.scrollTo(0, 0); } catch (e) {} }
   }
 
   /* ---------- events ---------- */
@@ -562,6 +1303,9 @@
   }
 
   function bind() {
+    document.getElementById("tabSchedule").addEventListener("click", function () { setView("schedule", true); });
+    document.getElementById("tabRubric").addEventListener("click", function () { setView("rubric", true); });
+
     document.getElementById("heroAdd").addEventListener("click", function () {
       openForm(true);
       var form = document.getElementById("addForm");
@@ -628,6 +1372,149 @@
       renderList();
     });
 
+    // 프리셋 1클릭
+    document.getElementById("presetGrid").addEventListener("click", function (e) {
+      var btn = e.target.closest("button[data-preset]");
+      if (!btn) return;
+      var r = createFromPreset(btn.getAttribute("data-preset"));
+      editingId = r.id;
+      renderEditor();
+      toast("루브릭을 만들었어요 · 기준마다 수준을 골라 보세요");
+    });
+    // 내 루브릭 열기/삭제
+    document.getElementById("rubricList").addEventListener("click", function (e) {
+      var open = e.target.closest("button[data-open]");
+      if (open) { editingId = open.getAttribute("data-open"); renderEditor(); return; }
+    });
+
+    // 편집 시트 (이벤트 위임)
+    var sheet = document.getElementById("rubricSheet");
+    sheet.addEventListener("click", function (e) {
+      var t = e.target;
+      if (t.closest("[data-close]")) { closeEditor(); return; }
+      if (t.closest("[data-print]")) { printRubric(editingId); return; }
+      var lvb = t.closest("button[data-lv]");
+      if (lvb) {
+        var row = lvb.closest(".crit");
+        var r = findRubric(editingId);
+        if (!row || !r) return;
+        var cid = row.getAttribute("data-cid");
+        var lv = Number(lvb.getAttribute("data-lv"));
+        for (var i = 0; i < r.criteria.length; i++) {
+          if (r.criteria[i].id !== cid) continue;
+          r.criteria[i].level = (r.criteria[i].level === lv) ? null : lv;
+        }
+        Array.prototype.forEach.call(row.querySelectorAll("button[data-lv]"), function (b) {
+          var cl = findRubric(editingId);
+          var c = null;
+          for (var j = 0; j < cl.criteria.length; j++) if (cl.criteria[j].id === cid) c = cl.criteria[j];
+          b.setAttribute("aria-pressed", (c && c.level === Number(b.getAttribute("data-lv"))) ? "true" : "false");
+        });
+        r.updated = Date.now();
+        saveSoon();
+        updateScoreUI();
+        return;
+      }
+      if (t.closest("[data-addcrit]")) {
+        var rr = findRubric(editingId);
+        rr.criteria.push({ id: "c" + uid(), name: "새 평가 기준", points: 10, level: null, desc: "" });
+        save();
+        renderEditor();
+        var all = document.querySelectorAll("#rubricSheet .crit-h input[data-f=cname]");
+        if (all.length) { all[all.length - 1].focus(); all[all.length - 1].select(); }
+        return;
+      }
+      if (t.closest("[data-delcrit]")) {
+        var r2 = findRubric(editingId);
+        var row2 = t.closest(".crit");
+        if (r2 && row2 && window.confirm("이 평가 기준을 지울까요?")) {
+          var cid2 = row2.getAttribute("data-cid");
+          r2.criteria = r2.criteria.filter(function (c) { return c.id !== cid2; });
+          r2.updated = Date.now();
+          save();
+          renderEditor();
+        }
+        return;
+      }
+      if (t.closest("[data-addcheck]")) {
+        var r3 = findRubric(editingId);
+        r3.checks.push({ id: "k" + uid(), text: "새 체크 항목", done: false });
+        save();
+        renderEditor();
+        var txt = document.querySelectorAll("#rubricSheet .chk input[type=text]");
+        if (txt.length) { txt[txt.length - 1].focus(); txt[txt.length - 1].select(); }
+        return;
+      }
+      if (t.closest("[data-delcheck]")) {
+        var r4 = findRubric(editingId);
+        var lab = t.closest(".chk");
+        var box = lab ? lab.querySelector("input[type=checkbox]") : null;
+        if (r4 && box) {
+          var id4 = box.getAttribute("data-check");
+          r4.checks = r4.checks.filter(function (c) { return c.id !== id4; });
+          save();
+          renderEditor();
+        }
+        return;
+      }
+      if (t.closest("[data-delrb]")) {
+        if (window.confirm("이 루브릭을 지울까요?")) { var id5 = editingId; closeEditor(); removeRubric(id5); toast("삭제했어요"); }
+        return;
+      }
+    });
+
+    sheet.addEventListener("change", function (e) {
+      var el = e.target;
+      var r = findRubric(editingId);
+      if (!r) return;
+      var f = el.getAttribute("data-f");
+      if (f === "check") return;
+      if (el.getAttribute("data-check")) {
+        var id = el.getAttribute("data-check");
+        r.checks.forEach(function (c) { if (c.id === id) c.done = el.checked; });
+        var lab = el.closest(".chk");
+        if (lab) lab.classList.toggle("on", el.checked);
+        saveSoon();
+        updateScoreUI();
+        return;
+      }
+      if (f === "due") { r.due = parseDate(el.value) ? el.value : ""; r.updated = Date.now(); save(); }
+      else if (f === "taskId") { r.taskId = el.value || null; r.updated = Date.now(); save(); }
+      else if (f === "preset") { applyPreset(r, el.value, true); save(); renderEditor(); toast("프리셋을 적용했어요"); }
+    });
+
+    sheet.addEventListener("input", function (e) {
+      var el = e.target;
+      var r = findRubric(editingId);
+      if (!r) return;
+      var f = el.getAttribute("data-f");
+      if (f === "title") { r.title = el.value.slice(0, 60); saveSoon(); return; }
+      if (f === "subject") { r.subject = el.value.slice(0, 20); saveSoon(); updateScoreUI(); return; }
+      if (f === "memo") { r.memo = el.value.slice(0, 2000); saveSoon(); return; }
+      var row = el.closest(".crit");
+      if (row && f === "cname") {
+        var cid = row.getAttribute("data-cid");
+        r.criteria.forEach(function (c) { if (c.id === cid) c.name = el.value.slice(0, 60); });
+        saveSoon();
+        return;
+      }
+      if (row && f === "points") {
+        var cid2 = row.getAttribute("data-cid");
+        var v = clamp(Math.round(Number(el.value) || 0), 0, 100);
+        r.criteria.forEach(function (c) { if (c.id === cid2) c.points = v; });
+        saveSoon();
+        updateScoreUI();
+        return;
+      }
+      if (f === "ctext") {
+        var lab = el.closest(".chk");
+        var cb = lab ? lab.querySelector("input[type=checkbox]") : null;
+        var kid = cb ? cb.getAttribute("data-check") : null;
+        if (kid) r.checks.forEach(function (c) { if (c.id === kid) c.text = el.value.slice(0, 80); });
+        saveSoon();
+      }
+    });
+
     document.getElementById("exportBtn").addEventListener("click", function () {
       try {
         var blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
@@ -654,10 +1541,12 @@
           var data = JSON.parse(String(reader.result));
           if (!data || !Array.isArray(data.tasks)) throw new Error("bad");
           state.tasks = data.tasks.map(normalizeTask).filter(Boolean);
+          state.rubrics = Array.isArray(data.rubrics) ? data.rubrics.map(normalizeRubric).filter(Boolean) : [];
           state.active = null;
           save();
           syncSubjectList();
           render();
+          renderRubricView();
           toast(state.tasks.length + "개 일정을 가져왔어요");
         } catch (err) { toast("파일을 읽지 못했어요 (JSON 형식 확인)"); }
         e.target.value = "";
@@ -666,9 +1555,26 @@
     });
 
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") openForm(false);
+      if (e.key === "Escape") {
+        if (!document.getElementById("rubricSheet").hidden) closeEditor();
+        else openForm(false);
+      }
     });
     window.addEventListener("beforeunload", function () { save(); });
+    window.addEventListener("hashchange", function () { routeHash(false); });
+  }
+
+  function routeHash(openFromHash) {
+    var h = String(location.hash || "");
+    if (h.indexOf("#rubric/") === 0) {
+      var id = h.slice(8);
+      setView("rubric", false);
+      if (findRubric(id)) { editingId = id; if (openFromHash !== false) renderEditor(); }
+    } else if (h === "#rubric") {
+      setView("rubric", false);
+    } else {
+      setView("schedule", false);
+    }
   }
 
   /* ---------- boot ---------- */
@@ -678,18 +1584,43 @@
       var t = findTask(state.active.taskId);
       var sec = Math.floor((Date.now() - state.active.start) / 1000);
       if (!t || sec > MAX_SESSION_SEC) { stopTimer(true); }
-      else if (sec < 5) { /* 새로고침 직후 짧은 세션은 그대로 이어감 */ }
     }
     bind();
+    renderPresets();
     syncSubjectList();
     render();
+    renderRubricView();
+    routeHash(true);
     if (state.active) ensureTick();
+  }
+
+  /* ---------- timer loop ---------- */
+  function ensureTick() {
+    if (state.active && !tickTimer) {
+      tickTimer = setInterval(function () {
+        if (!state.active) { clearInterval(tickTimer); tickTimer = null; return; }
+        var sec = elapsedSec();
+        if (sec >= MAX_SESSION_SEC) { stopTimer(true); toast("4시간이 지나 자동으로 저장했어요"); return; }
+        renderHero();
+        var running = document.querySelector('.timer.running');
+        if (running) running.textContent = "■ " + clock(sec) + " 그만";
+        var spent = running && running.parentElement ? running.parentElement.querySelector(".spent") : null;
+        var t = state.active ? findTask(state.active.taskId) : null;
+        if (spent && t) spent.textContent = minLabel(t.spentSec + sec) + " / " + t.goalMin + "분";
+        renderStats();
+      }, 1000);
+    }
+    if (!state.active && tickTimer) { clearInterval(tickTimer); tickTimer = null; }
   }
 
   // 테스트/콘솔에서 쓸 수 있는 최소 API
   window.RC = {
     KEY: KEY,
+    LEVELS: LEVELS,
+    PRESETS: PRESETS,
     get state() { return state; },
+    get view() { return view; },
+    get editingId() { return editingId; },
     addTask: addTask,
     removeTask: removeTask,
     toggleDone: toggleDone,
@@ -702,7 +1633,19 @@
     ymd: ymd,
     render: render,
     save: save,
-    _setState: function (s) { state = s; save(); render(); },
+    setView: setView,
+    createFromPreset: createFromPreset,
+    applyPreset: applyPreset,
+    findRubric: findRubric,
+    removeRubric: removeRubric,
+    rubricScore: rubricScore,
+    gradeOf: gradeOf,
+    stepGain: stepGain,
+    openEditor: function (id) { editingId = id; renderEditor(); },
+    closeEditor: closeEditor,
+    buildPrint: buildPrint,
+    printRubric: printRubric,
+    _setState: function (s) { state = s; save(); render(); renderRubricView(); },
     _setFilter: function (f) { filter = f; renderList(); }
   };
 

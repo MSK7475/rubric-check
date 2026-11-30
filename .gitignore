@@ -5,6 +5,7 @@
 # 테스트 스크립트와 미리보기 캡처는 배포 대상이 아니다.
 tests/
 preview/
+tools/
 
 # 로컬 잡파일
 .DS_Store
