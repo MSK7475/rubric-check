@@ -14,12 +14,10 @@ def extract_ratios():
 
 
 def extract_grade_thresholds():
-    m = re.search(r"function gradeOf\(score\)\s*\{(.*?)\}", HTML, re.S)
+    m = re.search(r"function gradeOf\(score\)\s*\{([\s\S]*?return\s*\{\s*label:\s*\"E 예상\"[\s\S]*?\})", HTML)
     assert m, "gradeOf definition not found in index.html"
     body = m.group(1)
-    pairs = re.findall(r'score\s*>=\s*(\d+)\)\s*return\s*\{\s*label:\s*"([^"]+)"', body)
-    if not pairs:
-        pairs = re.findall(r'if\s*\(score\s*>=\s*(\d+)\)\s*return\s*\{\s*label:\s*"([^"]+)"', body)
+    pairs = re.findall(r'if\s*\(score\s*>=\s*(\d+)\)\s*return\s*\{\s*label:\s*"([^"]+)"', body)
     return [(int(s), lbl) for s, lbl in pairs]
 
 
